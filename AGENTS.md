@@ -4,13 +4,13 @@ This file provides guidance for AI assistants working on the AI StockAlert marke
 
 ## Project Overview
 
-A bilingual (English/Spanish) marketing website for AI StockAlert, a real Windows desktop application (source: `ai-stock-alert` repo, distinct from this repo). Built with Next.js 16 App Router and deployed as a static site on Netlify.
+A bilingual (English/Spanish) marketing website for AI StockAlert, a real Windows desktop application (source: `ai-stock-alert` repo, distinct from this repo). Built with Next.js 16 App Router and deployed to Netlify with a live Next.js server runtime (see Build & Deployment) - it is NOT a static export.
 
 **Note**: AI StockAlert is a real, production application in active daily use - not a fictional portfolio placeholder. The download page links to a real installer (`StockAlert-4.1.0-Setup.exe`) hosted as a GitHub release asset on this repo. It is not code-signed (no Authenticode signing found in the build scripts) - Windows SmartScreen may warn on install.
 
 ## Tech Stack
 
-- **Framework**: Next.js 16.1.4 with App Router
+- **Framework**: Next.js 16.4.5 with App Router
 - **React**: 19.2.3
 - **Language**: TypeScript 5.x
 - **Styling**: Tailwind CSS 4.x
@@ -25,7 +25,7 @@ A bilingual (English/Spanish) marketing website for AI StockAlert, a real Window
 
 ```bash
 npm run dev      # Start dev server on http://localhost:3000
-npm run build    # Production build with static export
+npm run build    # Production build (pages prerendered; middleware runs at request time)
 npm run lint     # Run ESLint
 npm test         # Run Playwright e2e tests
 ```
@@ -156,13 +156,20 @@ Fields sent to Formspree:
 
 ## Testing
 
-23 Playwright e2e tests in `e2e/` directory covering:
+23 Playwright e2e tests in `e2e/`, each run in two projects (Desktop Chrome and iPhone 14 / WebKit) for 46 runs total, covering:
 
 - Navigation between pages
 - Language switching (EN ↔ ES)
 - Theme toggling (light ↔ dark)
 - Page rendering for all routes
 - Mobile responsive behavior
+
+Before running tests:
+
+- Tests run against `next start`, so run `npm run build` first or the web server will not start.
+- The mobile project needs WebKit installed once per machine: `npx playwright install webkit`.
+- On mobile viewports the header controls sit inside a collapsed menu. Tests that click header links, the theme toggle, or the language switcher must call `openMobileMenuIfPresent(page)` from `e2e/helpers.ts` first, and again after each navigation (mobile links close the menu).
+- CI (`.github/workflows/ci.yml`) runs lint and build only, not Playwright.
 
 Run specific test file:
 
@@ -173,7 +180,8 @@ npx playwright test e2e/navigation.spec.ts
 ## Build & Deployment
 
 - **Production URL**: https://aistockalert.app/
-- Static site generation (SSG) - no server required
+- Pages are prerendered (SSG), but this is NOT a static export: there is no `output: "export"` in `next.config.ts`, `@netlify/plugin-nextjs` deploys Next.js server functions, and `src/middleware.ts` (next-intl locale routing) runs on every request.
+- Security consequence: Next.js server-side advisories (middleware bypass, Server Actions, Image Optimization, SSRF) apply to the live site. Do not dismiss Next.js Dependabot alerts as "static site, not exploitable" - check each one against this runtime.
 - Build output in `.next/` directory
 - Deployed to Netlify (config in `netlify.toml`)
 - Automatic locale redirect: `/` → `/en`

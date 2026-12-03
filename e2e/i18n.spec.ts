@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { openMobileMenuIfPresent } from "./helpers";
 
 test.describe("Internationalization", () => {
   test("English homepage displays English content", async ({ page }) => {
@@ -19,6 +20,7 @@ test.describe("Internationalization", () => {
     await page.goto("/en");
 
     // Click the ES button to switch to Spanish
+    await openMobileMenuIfPresent(page);
     await page.getByRole("button", { name: /cambiar a espa/i }).click();
 
     // Verify URL changed to Spanish
