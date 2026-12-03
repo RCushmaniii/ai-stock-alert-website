@@ -1,10 +1,10 @@
 # AI StockAlert Marketing Website
 
-> **Portfolio Demo**: This is a production-quality SaaS marketing website built to demonstrate modern web development practices. AI StockAlert is a fictional product—no software is available for download.
+> AI StockAlert is a real Windows desktop app in daily use. This repository is its marketing site. The installer is published as a [release asset](https://github.com/RCushmaniii/ai-stock-alert-website/releases/tag/v2.0.0) on this repo. It is not code-signed, so Windows SmartScreen may show a warning the first time it runs.
 
-A bilingual (English/Spanish) marketing website for a fictional Windows desktop application that delivers WhatsApp stock price alerts. Built with Next.js 16 and deployed as a static site with zero server costs.
+A bilingual (English/Spanish) marketing website for AI StockAlert, a Windows desktop app that sends stock price alerts to WhatsApp in English or Spanish. Built with Next.js 16 and deployed on Netlify.
 
-**[Live Demo →](https://aistockalert.app/)**
+**[Live site →](https://aistockalert.app/)**
 
 ---
 
@@ -17,8 +17,8 @@ A bilingual (English/Spanish) marketing website for a fictional Windows desktop 
 | Accessible Components | shadcn/ui built on Radix primitives |
 | Theme System | Light/dark mode with system detection |
 | Animation | Framer Motion page transitions |
-| Testing | 23 Playwright e2e tests with 100% pass rate |
-| Static Deployment | Sub-second loads, zero hosting costs |
+| Testing | 23 Playwright e2e tests, run on desktop Chrome and mobile Safari (WebKit) |
+| Deployment | Prerendered pages served by Next.js on Netlify |
 
 ---
 
@@ -40,16 +40,16 @@ Try these scenarios:
 
 | Technology | Version | Purpose |
 |------------|---------|---------|
-| [Next.js](https://nextjs.org/) | 16.1.4 | React framework with App Router |
+| [Next.js](https://nextjs.org/) | 16.4.5 | React framework with App Router |
 | [React](https://react.dev/) | 19.2.3 | UI library |
 | [TypeScript](https://www.typescriptlang.org/) | 5.x | Type safety |
 | [Tailwind CSS](https://tailwindcss.com/) | 4.x | Utility-first styling |
 | [shadcn/ui](https://ui.shadcn.com/) | Latest | Accessible UI components (Radix) |
 | [Framer Motion](https://www.framer.com/motion/) | 12.x | Page animations |
-| [next-intl](https://next-intl-docs.vercel.app/) | 4.7.0 | Internationalization (EN/ES) |
+| [next-intl](https://next-intl-docs.vercel.app/) | 4.13.2 | Internationalization (EN/ES) |
 | [next-themes](https://github.com/pacocoursey/next-themes) | 0.4.6 | Light/dark mode switching |
 | [Playwright](https://playwright.dev/) | 1.58.0 | End-to-end testing |
-| [Zod](https://zod.dev/) | 4.3.5 | Form validation |
+| [Zod](https://zod.dev/) | 4.6.7 | Form validation |
 
 ---
 
@@ -73,7 +73,7 @@ npm install
 
 # 3. Start development server
 npm run dev
-# Expected: ▲ Next.js 16.1.4 - Local: http://localhost:3000
+# Expected: ▲ Next.js 16.4.5 - Local: http://localhost:3000
 
 # 4. Open http://localhost:3000 in your browser
 ```
@@ -84,7 +84,7 @@ npm run dev
 npm run build
 # Expected output:
 # ✓ Compiled successfully
-# ✓ Generating static pages (23/23)
+# ✓ Generating static pages using N workers (23/23)
 ```
 
 ---
@@ -153,7 +153,7 @@ ai-stock-alert-website/
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start development server on port 3000 |
-| `npm run build` | Generate production build with SSG |
+| `npm run build` | Generate production build (pages prerendered) |
 | `npm run start` | Serve production build locally |
 | `npm run lint` | Run ESLint checks |
 | `npm test` | Run all Playwright tests |
@@ -164,7 +164,7 @@ ai-stock-alert-website/
 
 ## Testing
 
-23 end-to-end tests covering:
+23 end-to-end tests, each run in two browser projects (Desktop Chrome and iPhone 14 on WebKit), covering:
 
 - Navigation between all pages
 - Language switching (EN ↔ ES)
@@ -172,8 +172,14 @@ ai-stock-alert-website/
 - Page rendering for all routes
 - Mobile responsive behavior
 
+Tests run against the production server, so build first. The mobile project needs WebKit installed once per machine.
+
 ```powershell
-# Run all tests
+# One-time: install the WebKit browser for the mobile project
+npx playwright install webkit
+
+# Build, then run all tests
+npm run build
 npm test
 
 # Run specific test file
@@ -185,8 +191,8 @@ npm run test:headed
 
 Expected output:
 ```
-Running 23 tests using 14 workers
-  23 passed (6.8s)
+Running 46 tests using N workers
+  46 passed
 ```
 
 ---
@@ -206,6 +212,7 @@ This project includes `netlify.toml` with optimized configuration:
 - Automatic locale redirect (`/` → `/en`)
 - Security headers (X-Frame-Options, X-Content-Type-Options)
 - Static asset caching (1 year for fonts and Next.js bundles)
+- Next.js runtime via `@netlify/plugin-nextjs` (middleware handles locale routing on every request)
 
 ### Vercel
 
@@ -217,8 +224,10 @@ npx vercel
 
 ```powershell
 npm run build
-# Deploy contents of .next/ directory to any static host
+npm run start
 ```
+
+This is not a static export. Locale routing runs in Next.js middleware, so the host must run Next.js (Node.js server or a Next.js adapter such as Netlify's or Vercel's). Copying `.next/` to a static file host will not work.
 
 ---
 
@@ -278,8 +287,8 @@ Edit CSS variables in `src/app/globals.css`:
 | X-Frame-Options: DENY | ✅ Configured |
 | X-Content-Type-Options: nosniff | ✅ Configured |
 | Referrer-Policy: strict-origin | ✅ Configured |
-| Static Site (no server) | ✅ No attack surface |
-| No sensitive data collection | ✅ Contact form is UI only |
+| Dependency advisories | ✅ Monitored with Dependabot |
+| Contact form | Name, email, subject and message are sent to Formspree; no analytics or tracking scripts |
 
 ---
 
@@ -350,4 +359,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Author
 
-Built by [Robert Cushman](https://github.com/RCushmaniii) as a portfolio demonstration of modern web development practices.
+Built and maintained by [Robert Cushman](https://github.com/RCushmaniii).
