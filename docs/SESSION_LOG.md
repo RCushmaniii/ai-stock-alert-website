@@ -11,13 +11,13 @@ Entries are newest-first. Each entry documents one Claude Code working session.
 > "the config looks right" are not verification. Nothing here, when the repo genuinely has
 > open work, is a false green.
 
-### Features copy still describes a "cooldown" the app may be replacing
+### Features copy describes the cooldown; the next installer will not have one
 
-**Low** · opened 2026-12-03 · blocks: nothing today; becomes a false product claim once the app change ships
+**Low** · opened 2026-12-03 · blocks: nothing today; becomes a false product claim the day a new installer is published
 
-The desktop app (`stock-alert` repo) is being changed so a price alert fires once on crossing its threshold, re-arms only after the price crosses back, and sends one weekly "still past your line" reminder at 09:35 New York time on the first trading day of the week. The site still advertises a configurable "Cooldown period" in `src/messages/en.json` and `src/messages/es.json`, lines 140 and 616 in each file.
+The `stock-alert` repo shipped new alert rules on 2026-12-02 (PRs #30/#31 there): alert once on crossing, re-arm after a 2% move back, one "still below" reminder at 09:35 New York on the first trading day of the week. The installer this site links to is still `StockAlert-4.1.0-Setup.exe` on this repo's v2.0.0 release (`src/app/[locale]/download/DownloadOptions.tsx:65`), which has the old cooldown, so the copy is accurate for what visitors download today. The cooldown copy is in `src/messages/en.json` and `src/messages/es.json`, lines 140 and 616 in each.
 
-**Next:** once that change is merged in `stock-alert`, rewrite those four strings (EN + es-MX, via the copywriting skill) to describe fire-once / re-arm / weekly reminder, in one PR.
+**Next:** in the same PR that points the download link at a new installer, rewrite those four strings (EN + es-MX, copywriting skill) to describe crossing / re-arm / weekly reminder. Do not change the copy before the installer.
 
 ---
 
@@ -37,7 +37,7 @@ The desktop app (`stock-alert` repo) is being changed so a price alert fires onc
 
 ### Immediate Next Steps
 
-- [ ] When the `stock-alert` alert re-arm change merges, update the cooldown copy (see Open Items). Principle: don't let a public claim go false.
+- [ ] When a new installer is published, update the download link and the cooldown copy in one PR (see Open Items). Principle: don't let a public claim go false.
 
 ### Technical Debt
 
