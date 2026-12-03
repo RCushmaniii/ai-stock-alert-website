@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { openMobileMenuIfPresent } from "./helpers";
 
 test.describe("Theme Switching", () => {
   test("can toggle between light and dark themes", async ({ page }) => {
@@ -6,6 +7,7 @@ test.describe("Theme Switching", () => {
 
     // Wait for hydration
     await page.waitForTimeout(500);
+    await openMobileMenuIfPresent(page);
 
     const themeButton = page.getByRole("button", { name: /switch to (light|dark) mode/i });
     await expect(themeButton).toBeVisible();
