@@ -56,8 +56,8 @@ slides:
     alt_en: "Trust, Verified — 23 Playwright e2e tests before every deploy"
     alt_es: "Confianza Verificada — 23 pruebas e2e de Playwright antes de cada despliegue"
   - src: "/images/ai-stockalert-website-09.png"
-    alt_en: "Tech Spec to Business Value — bilingual = 2x market, static = 100% uptime"
-    alt_es: "De Especificacion Tecnica a Valor de Negocio — bilingue = 2x mercado, estatico = 100% uptime"
+    alt_en: "Tech Spec to Business Value — bilingual = 2x market, static = no servers to maintain"
+    alt_es: "De Especificación Técnica a Valor de Negocio — bilingüe = 2x mercado, estático = sin servidores que mantener"
   - src: "/images/ai-stockalert-website-10.png"
     alt_en: "Why Owners Love This Blueprint — cost efficiency, speed, future-proof, verified"
     alt_es: "Por Que los Duenos Aman Este Plan — eficiencia de costos, velocidad, a prueba de futuro, verificado"
@@ -117,6 +117,6 @@ The site markets a fictional Windows desktop application that delivers stock pri
 
 **next-intl over manual i18n:** Native locale-based routing gives clean localized URLs (`/en/features` vs `/es/caracteristicas`) with proper hreflang alternates generated automatically in the sitemap. Language switching preserves page context — no redirects to the homepage.
 
-**Static export over SSR:** The entire site generates as static HTML at build time. Zero server cost, sub-second loads from Netlify's CDN, and 100% uptime. No cold starts, no edge functions, no infrastructure to manage.
+**Static export over SSR:** The entire site generates as static HTML at build time. Zero server cost and sub-second loads from Netlify's CDN. No cold starts, no edge functions, no infrastructure to manage.
 
 **Playwright e2e over unit tests:** 23 end-to-end tests validate the actual user experience — navigation, language switching, theme toggling, form validation, and responsive behavior across viewports. These catch integration bugs that unit tests miss.
